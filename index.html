@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><meta name="theme-color" content="#f6f8ff">
 <title>เครื่องมือครูเต้ย</title>
-<meta name="description" content="สร้างคิวอาร์โค้ด ย่อรูป และจับเวลา ใช้ฟรี ไม่ต้องสมัคร">
+<meta name="description" content="สร้างคิวอาร์โค้ด ย่อรูป จับเวลา และแปลง PDF ใช้ฟรี ไม่ต้องสมัคร">
 <style>
 :root{font:16px/1.6 system-ui,"Leelawadee UI",Tahoma,sans-serif;color:#182446;background:#f6f8ff;--ink:#182446;--muted:#495975;--blue:#2656c9;--line:#dce4f3;--paper:#fff}
 *,*::before,*::after{box-sizing:border-box}body{margin:0}a{color:var(--blue)}button,input,textarea,select{font:inherit}button,a,input,textarea,select{-webkit-tap-highlight-color:transparent}:focus-visible{outline:3px solid #6384ff;outline-offset:3px}
@@ -17,15 +17,17 @@ header{position:relative;overflow:hidden;border:1px solid #d9e4ff;border-radius:
 footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.88rem;padding:0 0 26px}[hidden]{display:none!important}
 @media(max-width:710px){.grid{grid-template-columns:1fr}.cards{gap:9px}.card{padding:11px}.card strong{font-size:.95rem}.card small{display:none}.card .ic{width:35px;height:35px;font-size:1.18rem;margin-bottom:7px}.top{padding:13px 0}.top small{font-size:.72rem}.panel{border-radius:18px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.cards{grid-template-columns:repeat(4,minmax(0,1fr))}.pdf-box{border:1px solid var(--line);border-radius:16px;padding:clamp(14px,3vw,22px);max-width:760px}.pdf-modes{margin:0 0 14px}.pdf-order{padding:0 0 0 1.35rem;margin:0;max-height:220px;overflow:auto}.pdf-order li{margin:0 0 6px;padding:4px}.pdf-order li span{overflow-wrap:anywhere;flex:1;min-width:120px}.pdf-order button{min-height:40px;padding:4px 10px}.pdf-result{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:6px 0}.pdf-result .note{flex:1;min-width:120px}@media(max-width:470px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card strong{font-size:1rem}.pdf-modes button{font-size:.88rem;padding-inline:10px}}
 </style>
 </head>
 <body><div class="wrap">
 <div class="top"><a href="#"><span class="brand" aria-hidden="true">◎</span>เครื่องมือครูเต้ย</a><small>ใช้ฟรี · ไม่ต้องสมัคร</small></div>
-<header><div class="kicker">กล่องเครื่องมือออนไลน์</div><h1>งานเล็ก ๆ ทำให้เสร็จไว</h1><p>สร้างคิวอาร์โค้ด ย่อรูป หรือจับเวลา เลือกเครื่องมือแล้วเริ่มได้เลย</p></header>
+<header><div class="kicker">กล่องเครื่องมือออนไลน์</div><h1>งานเล็ก ๆ ทำให้เสร็จไว</h1><p>สร้างคิวอาร์โค้ด ย่อรูป จับเวลา หรือแปลง PDF เลือกเครื่องมือแล้วเริ่มได้เลย</p></header>
 <nav class="cards" aria-label="เลือกเครื่องมือ">
 <a class="card" href="#qr" data-tab="qr"><span class="ic" aria-hidden="true">▦</span><strong>คิวอาร์โค้ด</strong><small>ลิงก์หรือข้อความเป็นภาพ</small></a>
 <a class="card" href="#resize" data-tab="resize"><span class="ic" aria-hidden="true">↘</span><strong>ย่อรูป</strong><small>ลดขนาดไฟล์ก่อนส่ง</small></a>
 <a class="card" href="#timer" data-tab="timer"><span class="ic" aria-hidden="true">◷</span><strong>จับเวลา</strong><small>นับถอยหลังเต็มจอ</small></a>
+<a class="card" href="#pdf" data-tab="pdf"><span class="ic" aria-hidden="true">▤</span><strong>แปลง PDF</strong><small>PDF รูปภาพ และ Word</small></a>
 </nav>
 <main>
 <section class="panel" id="panel-qr" aria-labelledby="qr-title"><h2 id="qr-title">สร้างคิวอาร์โค้ด</h2><p class="sub">วางลิงก์หรือข้อความ แล้วดาวน์โหลดภาพได้ทันที</p>
@@ -46,8 +48,35 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-s
 <div class="row center" aria-label="ช่วงเวลาแนะนำ"><button data-min="1">1 นาที</button><button data-min="3">3 นาที</button><button data-min="5">5 นาที</button><button data-min="10">10 นาที</button></div>
 <div class="row center"><label>กำหนดเอง <input id="minutes" type="number" min="1" max="180" value="5"> นาที</label><button id="timer-set">ตั้งเวลา</button><label><input id="timer-sound" type="checkbox" checked> เปิดเสียง</label></div>
 <div id="timer-board" class="timer"><small id="timer-label" role="status">พร้อมเริ่ม</small><output class="time" id="timer-value" aria-label="เวลาที่เหลือ">05:00</output><div class="row actions"><button class="primary" id="timer-start">เริ่ม</button><button id="timer-reset">เริ่มใหม่</button><button id="timer-full">เต็มจอ</button></div></div></section>
+<section class="panel" id="panel-pdf" aria-labelledby="pdf-title" hidden>
+<h2 id="pdf-title">แปลงไฟล์ PDF</h2><p class="sub">แปลงไฟล์ในเบราว์เซอร์ ไม่ส่งเอกสารหรือรูปขึ้นเว็บไซต์</p>
+<div class="row pdf-modes" aria-label="วิธีแปลง">
+<button class="primary" data-pdf="extract" aria-pressed="true">PDF เป็นรูป</button>
+<button data-pdf="combine" aria-pressed="false">รูปเป็น PDF</button>
+<button data-pdf="word" aria-pressed="false">PDF เป็น Word</button>
+</div>
+<div id="pdf-extract" class="pdf-box fields">
+<label>เลือกไฟล์ PDF <input id="pdf-image-file" type="file" accept=".pdf,application/pdf"></label>
+<div class="row cols"><label>ชนิดไฟล์รูป <select id="pdf-image-type"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select></label><label>ความคมชัด <select id="pdf-image-dpi"><option value="120">120 DPI</option><option value="160" selected>160 DPI</option><option value="220">220 DPI</option></select></label></div>
+<p class="note">PDF ไม่เกิน 30 MB และ 50 หน้า • ดาวน์โหลดแยกทีละหน้า หรือรวมเป็น ZIP</p>
+<div class="row"><button class="primary" id="pdf-image-run" disabled>แปลงเป็นรูป</button><button id="pdf-image-all" disabled>ดาวน์โหลดทั้งหมด (ZIP)</button></div>
+<p id="pdf-image-progress" class="status" role="status"></p><div id="pdf-image-results" class="fields" aria-label="รูปที่แปลงแล้ว"></div>
+</div>
+<div id="pdf-combine" class="pdf-box fields" hidden>
+<label>เลือกรูปหนึ่งรูปหรือหลายรูป <input id="pdf-combine-files" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple></label>
+<p class="note">รองรับ JPG, PNG, WebP สูงสุด 30 รูป • ปรับลำดับหน้าด้วยปุ่มขึ้น–ลง</p>
+<ol id="pdf-combine-order" class="pdf-order"></ol>
+<div class="row cols"><label>ขนาดหน้ากระดาษ <select id="pdf-combine-paper"><option value="a4">A4 ตามแนวรูป</option><option value="fit">พอดีกับรูป</option></select></label><label>ความคมชัด <select id="pdf-combine-quality"><option value="0.90">คมชัด</option><option value="0.75">ไฟล์เล็กลง</option></select></label></div>
+<div class="row"><button class="primary" id="pdf-combine-run" disabled>สร้าง PDF</button><button id="pdf-combine-save" disabled>ดาวน์โหลด PDF</button></div>
+<p id="pdf-combine-progress" class="status" role="status"></p></div>
+<div id="pdf-word" class="pdf-box fields" hidden>
+<label>เลือกไฟล์ PDF <input id="pdf-word-file" type="file" accept=".pdf,application/pdf"></label>
+<p class="note">สำหรับ PDF ที่เลือกข้อความได้ • ดึงข้อความไปแก้ใน Word ได้ แต่ไม่เก็บรูป ตาราง และรูปแบบเดิม • ยังไม่อ่านตัวอักษรจากภาพสแกน</p>
+<div class="row"><button class="primary" id="pdf-word-run" disabled>แปลงเป็น Word</button><button id="pdf-word-save" disabled>ดาวน์โหลด Word (.docx)</button></div>
+<p id="pdf-word-progress" class="status" role="status"></p></div>
+</section>
 </main>
-<footer><span>ข้อความและรูปที่ใช้กับเครื่องมือประมวลผลในอุปกรณ์</span><span>เครื่องมือครูเต้ย</span></footer>
+<footer><span>ข้อความ รูป และเอกสารประมวลผลในอุปกรณ์</span><span>เครื่องมือครูเต้ย</span></footer>
 </div>
 <script>/*
 MIT License
@@ -2373,7 +2402,7 @@ var qrcode = function() {
 </script>
 <script>"use strict";
 const $=id=>document.getElementById(id);
-const tabs=['qr','resize','timer'];
+const tabs=['qr','resize','timer','pdf'];
 function route(){
  const name=tabs.includes(location.hash.slice(1))?location.hash.slice(1):'qr';
  tabs.forEach(tab=>{ $('panel-'+tab).hidden=tab!==name; const a=document.querySelector('[data-tab="'+tab+'"]'); if(tab===name)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
@@ -2519,4 +2548,5 @@ document.addEventListener('fullscreenchange',syncFull);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&board.classList.contains('expanded')){board.classList.remove('expanded');syncFull();}});
 
 </script>
+<script src="pdf-tools.js"></script>
 </body></html>
