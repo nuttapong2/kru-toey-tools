@@ -30,13 +30,67 @@ header{border-color:#ddd0ef;background:radial-gradient(ellipse at 96% 8%,#e9ddfa
 .card .ic{color:#5c458c;background:#eee6ff}.card:nth-child(2) .ic{color:#295a4b;background:#dcf3ea}.card:nth-child(3) .ic{color:#754221;background:#ffe9da}.card:nth-child(4) .ic{color:#85425f;background:#f9e7f1}
 .card .ic svg{display:block;width:22px;height:22px}
 button.primary{background:#5c458c;border-color:#5c458c;color:#fff}button.primary:hover:not(:disabled){background:#4b367a}
+/* Bright toolkit refresh. Tool content and hash routes are unchanged. */
+:root{background:#f9f7ff;color:#262044;--ink:#262044;--muted:#585373;--blue:#5e3eb4;--line:#e5dff1;--paper:#fff}
+body{background:radial-gradient(ellipse 820px 500px at 0 0,#f1e7ff,transparent 80%),radial-gradient(ellipse 680px 520px at 100% 110px,#ffefed,transparent 85%),#fbfaff}
+.wrap{width:min(100% - 42px,1120px)}
+.top{padding:16px 0;min-height:69px}
+.top .home-brand{font-weight:850;gap:10px}
+.brand-logo{border-radius:13px;box-shadow:0 4px 12px #7657aa37}
+.top-actions small{color:#4c3a7b;font-weight:720;background:#efe9ff;padding:5px 10px;border-radius:20px}
+.top-actions button{border:1px solid #e0d4f6;background:#fff;color:#4c3285;border-radius:12px;box-shadow:0 2px 4px #60418c0a}
+.hero{display:grid;grid-template-columns:1.24fr .76fr;align-items:center;gap:6px;min-height:244px;padding:26px clamp(24px,5vw,59px);background:radial-gradient(ellipse at 81% 32%,#f2d6ff 0%,transparent 50%),linear-gradient(112deg,#f1e7ff 5%,#f6efff 39%,#ffe8e9 100%);border:1px solid #e8d9f6;border-radius:30px;box-shadow:0 16px 36px -29px #62419f75}
+.hero-content{position:relative;z-index:1;min-width:0}
+.hero .kicker{display:inline-flex;align-items:center;gap:7px;font-size:.8rem;color:#59359e;background:#fff8;border:1px solid #fff;border-radius:100px;padding:4px 10px;font-weight:800;letter-spacing:0}
+.hero .kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:#8d62ef}
+.hero h1{color:#30205f;font-size:clamp(2.05rem,4.55vw,3.55rem);letter-spacing:-.018em;line-height:1.19;margin:10px 0 9px}
+.hero p{font-size:1.03rem;line-height:1.6;color:#4f4268;max-width:37ch}
+.hero-art{display:block;width:100%;max-width:340px;height:auto;justify-self:center;margin:-10px 0}
+.toolbox-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:23px 0 10px}
+.toolbox-heading h2{font-size:1.23rem;color:#342755;line-height:1.35}
+.toolbox-heading p{color:#645b79;font-size:.87rem}
+[data-tab=qr],#panel-qr{--tool:#6139b3;--tool-dark:#50299b;--tool-wash:#f1e7ff;--tool-border:#dfcdf8}
+[data-tab=resize],#panel-resize{--tool:#0d6c57;--tool-dark:#075745;--tool-wash:#e2f7ed;--tool-border:#bbe8d5}
+[data-tab=timer],#panel-timer{--tool:#864612;--tool-dark:#713800;--tool-wash:#ffedd6;--tool-border:#f4d6ae}
+[data-tab=pdf],#panel-pdf{--tool:#9a3159;--tool-dark:#812347;--tool-wash:#fde5ef;--tool-border:#f2c6d8}
+[data-tab=a4-two],#panel-a4-two{--tool:#215ca4;--tool-dark:#194a88;--tool-wash:#e4f1ff;--tool-border:#c1dcfa}
+.cards{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 23px}
+.cards .card{position:relative;min-width:0;padding:13px 12px 12px;border:1px solid var(--tool-border);border-radius:17px;background:linear-gradient(159deg,var(--tool-wash),#fff 105%);box-shadow:0 5px 15px #48365e0a;transition:box-shadow .17s ease,transform .17s ease,border-color .17s}
+.cards .card:hover{border-color:var(--tool);transform:translateY(-2px);box-shadow:0 9px 20px #48365e1a}
+.cards .card[aria-current]{border-color:var(--tool);box-shadow:inset 0 0 0 1px var(--tool),0 7px 18px #48365e15}
+.cards .card::after{content:"";position:absolute;top:19px;right:16px;border-top:1.7px solid currentColor;border-right:1.7px solid currentColor;transform:rotate(45deg);width:6px;height:6px;color:var(--tool);opacity:.75}
+.cards .card .ic{background:#ffffffe6;color:var(--tool);border:1px solid color-mix(in srgb,var(--tool-border),white 30%);width:37px;height:37px;margin-bottom:7px;box-shadow:0 2px 7px #3427550e}
+.cards .card .ic svg{width:20px;height:20px}
+.cards .card strong{color:var(--ink);font-size:1rem;font-weight:820;line-height:1.35}
+.cards .card small{display:block;color:#585373;font-size:.78rem;margin-top:2px}
+.panel{border:1px solid var(--tool-border);border-top:4px solid var(--tool-border);border-radius:23px;background:#fff;box-shadow:0 13px 33px -23px #4e307e5c}
+.panel h2{color:var(--tool);font-weight:830;line-height:1.4}
+.panel .preview,.panel .pdf-box{background:color-mix(in srgb,var(--tool-wash),#fff 55%);border:1px solid color-mix(in srgb,var(--tool-border),#fff 38%)}
+.panel button{border-color:var(--tool-border);background:color-mix(in srgb,var(--tool-wash),white 30%);color:var(--tool-dark)}
+.panel button:hover:not(:disabled){background:var(--tool-wash)}
+.panel button.primary{background:var(--tool);border-color:var(--tool);color:#fff}
+.panel button.primary:hover:not(:disabled){background:var(--tool-dark);border-color:var(--tool-dark)}
+.panel button:disabled{opacity:.52}
+.panel input[type=checkbox]{accent-color:var(--tool)}
+.panel label>input:not([type=checkbox]),.panel label>textarea,.panel label>select{border-color:#bcb4d1}
+.panel input::file-selector-button{font:inherit;font-weight:720;background:var(--tool-wash);color:var(--tool-dark);border:0;border-radius:6px;padding:4px 8px;margin-right:8px;cursor:pointer}
+.panel .timer{background:linear-gradient(145deg,#332657,#1f193e)}
+.panel .timer button:not(.primary){background:#faf6ff;color:#342854;border-color:#ece0ff}
+#panel-timer #timer-start{background:#fbd399;color:#4b270a;border-color:#fbd399}
+#panel-timer #timer-start:hover:not(:disabled){background:#ffe5ba}
+footer{margin-top:10px;padding-top:15px;border-top:1px solid #e8e0f2;color:#605777}
+@media(max-width:860px){.cards{gap:9px}.cards .card{padding-inline:10px}.cards .card::after{right:12px}.cards .card small{font-size:.73rem}.cards .card strong{font-size:.93rem}}
+@media(max-width:650px){.wrap{width:min(100% - 28px,1120px)}.top{padding:10px 0;min-height:59px}.hero{grid-template-columns:minmax(0,1fr) 102px;min-height:0;gap:4px;padding:17px 13px 17px 15px;border-radius:20px}.hero h1{font-size:clamp(1.56rem,5.4vw,2.2rem);margin:7px 0}.hero p{font-size:.84rem;line-height:1.48}.hero .kicker{font-size:.69rem;padding:3px 7px}.hero-art{width:112px;max-width:100%;margin:0}.toolbox-heading{margin:18px 0 8px}.toolbox-heading h2{font-size:1.05rem}.toolbox-heading p{display:none}.cards{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:15px;gap:8px}.cards .card{padding:8px 9px;display:grid;grid-template-columns:30px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:7px;border-radius:13px;min-height:51px}.cards .card .ic{grid-row:1/3;width:30px;height:30px;margin:0}.cards .card .ic svg{width:17px;height:17px}.cards .card strong{font-size:.84rem;padding-right:4px}.cards .card small{font-size:.69rem;line-height:1.2;margin-top:1px;padding-right:3px}.cards .card::after{display:none}.cards .card[data-tab=a4-two]{grid-column:1/-1}.panel{border-radius:17px}.panel .preview{padding:13px}}
+@media(max-width:365px){.hero{grid-template-columns:minmax(0,1fr) 75px}.hero .hero-art{width:75px}.cards .card strong{font-size:.79rem}.cards .card small{font-size:.65rem}.top-actions button{font-size:.75rem}}
+
 </style>
 </head>
 <body><div class="wrap">
 <div class="top"><a class="home-brand" href="#"><img class="brand-logo" src="pastel-logo.png" width="38" height="38" alt="">กล่องเครื่องมือ</a><div class="top-actions"><small>ใช้ฟรี · ไม่ต้องสมัคร</small><button id="install-app" type="button" aria-expanded="false" aria-controls="install-help"><span aria-hidden="true">↓</span> ติดตั้งแอป</button></div></div>
 <div class="install-tip" id="install-help" hidden><p id="install-instructions"></p><button id="install-dismiss" type="button">ปิด</button></div>
-<header><div class="kicker">กล่องเครื่องมือออนไลน์</div><h1>งานเล็ก ๆ ทำให้เสร็จไว</h1><p>สร้างคิวอาร์โค้ด ย่อรูป จับเวลา แปลง PDF หรือจัดใบงาน A4 เลือกเครื่องมือแล้วเริ่มได้เลย</p></header>
-<nav class="cards" aria-label="เลือกเครื่องมือ">
+<header class="hero"><div class="hero-content"><div class="kicker">กล่องเครื่องมือออนไลน์</div><h1>งานเล็ก ๆ ทำให้เสร็จไว</h1><p>ทำคิวอาร์โค้ด แปลงไฟล์ และ<span style="white-space:nowrap">จัดใบงานพร้อมพิมพ์</span></p></div><svg class="hero-art" viewBox="0 0 370 226" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="box-face" x2="0" y2="1"><stop stop-color="#a782ff"/><stop offset="1" stop-color="#7554da"/></linearGradient></defs><ellipse cx="190" cy="199" rx="119" ry="15" fill="#674199" opacity=".12"/><circle cx="183" cy="105" r="91" fill="#fff" opacity=".42"/><path d="M44 87h20m-10-10v20M313 71h21m-10-10v20" fill="none" stroke="#956be9" stroke-width="4" stroke-linecap="round"/><path d="M77 148h14m-7-7v14M285 31h16m-8-8v16" fill="none" stroke="#cc5e95" stroke-width="3.7" stroke-linecap="round"/><circle cx="95" cy="54" r="4" fill="#f49b85"/><circle cx="301" cy="155" r="5" fill="#77cbbc"/><circle cx="269" cy="185" r="3" fill="#f7ad66"/><g stroke="#6146a1" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M150 111V90a14 14 0 0 1 14-14h42a14 14 0 0 1 14 14v21" fill="#fff2fd"/><g transform="translate(94 53) rotate(-16 30 35)"><rect x="0" y="0" width="57" height="62" rx="12" fill="#d4f7ea" stroke="#438574"/><circle cx="39" cy="20" r="4" fill="#81d6bc" stroke="none"/><path d="m11 45 12-13 8 7 6-5 8 12" fill="none" stroke="#29745d"/></g><g transform="translate(169 23) rotate(5 27 36)"><rect width="57" height="64" rx="12" fill="#fff1cc" stroke="#b78037"/><circle cx="28" cy="32" r="17" fill="#ffdb8f" stroke="#9c6327"/><path d="M28 22v11l7 4" fill="none" stroke="#8f5722"/></g><g transform="translate(233 56) rotate(15 27 35)"><rect width="55" height="65" rx="12" fill="#ffdae9" stroke="#b86d98"/><path d="M15 20h25M15 31h25M15 42h16" fill="none" stroke="#a95382"/></g><path d="M101 112l26-18h123l24 20v14H101z" fill="#6d50b8"/><rect x="102" y="109" width="174" height="80" rx="19" fill="url(#box-face)"/><path d="M102 133h174" stroke="#6246ae"/><rect x="173" y="124" width="32" height="22" rx="7" fill="#ffe293" stroke="#a27746"/><path d="M180 135h18" stroke="#a27746"/></g><circle cx="168" cy="159" r="3.3" fill="#332359"/><circle cx="209" cy="159" r="3.3" fill="#332359"/><path d="M182 168q7 8 14 0" fill="none" stroke="#332359" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="154" cy="169" rx="6" ry="3" fill="#e6a2ed"/><ellipse cx="223" cy="169" rx="6" ry="3" fill="#e6a2ed"/></svg></header>
+<div class="toolbox-heading"><h2 id="toolbox-options">เลือกเครื่องมือ</h2><p>ใช้ได้ทั้งมือถือและคอม</p></div>
+<nav class="cards" aria-labelledby="toolbox-options">
 <a class="card" href="#qr" data-tab="qr"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h3v3m3-3v3m-6 3h6M12 3v4m-9 5h5m4-2v3m3-1h6m-9 4v5"/></svg></span><strong>คิวอาร์โค้ด</strong><small>ลิงก์หรือข้อความเป็นภาพ</small></a>
 <a class="card" href="#resize" data-tab="resize"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.3"/><path d="m4 17 5-5 3 3 3-4 5 5"/></svg></span><strong>ย่อรูป</strong><small>ลดขนาดไฟล์ก่อนส่ง</small></a>
 <a class="card" href="#timer" data-tab="timer"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><strong>จับเวลา</strong><small>นับถอยหลังเต็มจอ</small></a>
