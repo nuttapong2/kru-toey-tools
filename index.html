@@ -90,6 +90,7 @@ footer{margin-top:10px;padding-top:15px;border-top:1px solid #e8e0f2;color:#6057
 @media(max-width:650px){.cards .card[data-tab=a4-two]{grid-column:auto}}
 
 </style>
+<style>#panel-youtube-mp4 [hidden]{display:none!important} .card[data-tab="youtube-mp4"] .ic{background:#ffe4e9;color:#a83153} #yt-studio[aria-disabled="true"]{opacity:.55;cursor:not-allowed} #panel-youtube-mp4 .primary{padding:10px 16px;border-radius:12px} #mp4-info{overflow-wrap:anywhere}</style>
 </head>
 <body><div class="wrap">
 <div class="top"><a class="home-brand" href="#"><img class="brand-logo" src="pastel-logo.png" width="38" height="38" alt="">กล่องเครื่องมือ</a><div class="top-actions"><small>ใช้ฟรี · ไม่ต้องสมัคร</small><button id="install-app" type="button" aria-expanded="false" aria-controls="install-help"><span aria-hidden="true">↓</span> ติดตั้งแอป</button></div></div>
@@ -103,6 +104,7 @@ footer{margin-top:10px;padding-top:15px;border-top:1px solid #e8e0f2;color:#6057
 <a class="card" href="#pdf" data-tab="pdf"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M6 3h8l4 4v14H6zM14 3v5h4m-9 4h6m-6 4h6"/></svg></span><strong>แปลง PDF</strong><small>PDF รูปภาพ และ Word</small></a>
 <a class="card" href="#a4-two" data-tab="a4-two"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 7v2m0 2v2m0 2v2M6 9h3m-3 3h3m6-3h3m-3 3h3"/></svg></span><strong>จัดใบงาน A4 สองชุด</strong><small>พิมพ์แผ่นเดียว ตัดใช้ได้สองใบ</small></a>
 <a class="card" href="#poster" data-tab="poster"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></span><strong>พิมพ์โปสเตอร์หลายแผ่น</strong><small>แบ่ง A4 แล้วนำมาต่อ</small></a>
+<a class="card" href="#youtube-mp4" data-tab="youtube-mp4"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="m10 8 6 4-6 4z"/></svg></span><strong>YouTube / MP4</strong><small>วิดีโอของคุณและแปลงไฟล์</small></a>
 </nav>
 <main>
 <section class="panel" id="panel-qr" aria-labelledby="qr-title"><h2 id="qr-title">สร้างคิวอาร์โค้ด</h2><p class="sub">วางลิงก์หรือข้อความ แล้วดาวน์โหลดภาพได้ทันที</p>
@@ -182,6 +184,22 @@ footer{margin-top:10px;padding-top:15px;border-top:1px solid #e8e0f2;color:#6057
 <p class="note">ขอบกระดาษ 10 มม. · สูงสุด 36 แผ่น · ไฟล์ไม่ถูกอัปโหลด<br>ตอนพิมพ์เลือก A4 และขนาดจริง 100% ปิดตัวเลือก “พอดีหน้า”<br>ตอนต่อให้ตัดขอบขาวด้านที่จะต่อ แล้วซ้อนส่วนของภาพที่ซ้ำกันให้ตรง</p>
 </div><div class="preview"><p id="poster-empty">เลือกไฟล์เพื่อดูภาพรวมและรอยต่อ</p><strong id="poster-summary" hidden></strong><canvas id="poster-canvas" style="display:block;max-width:100%;width:auto;height:auto;border:1px solid #e2d9ef;border-radius:8px;background:white" aria-label="ภาพรวมโปสเตอร์และแนวรอยต่อกระดาษ" hidden></canvas><p class="note" id="poster-hint" hidden>เส้นฟ้าแสดงรอยต่อในตัวอย่าง เลขแผ่นใน PDF เรียงจากซ้ายไปขวา ทีละแถวจากบนลงล่าง</p></div></div>
 </section>
+<section class="panel" id="panel-youtube-mp4" aria-labelledby="youtube-mp4-title" hidden>
+<h2 id="youtube-mp4-title">YouTube / แปลงวิดีโอเป็น MP4</h2>
+<p class="sub">ดาวน์โหลดคลิปของคุณจากช่องทางทางการ หรือแปลงวิดีโอในเครื่องเป็น MP4 รองรับคอมพิวเตอร์และมือถือ</p>
+<div class="grid"><div class="fields">
+<h3>1. ดาวน์โหลดวิดีโอของคุณเอง</h3>
+<label>ลิงก์ YouTube (ไม่บังคับ)<input id="yt-link" type="url" placeholder="https://youtu.be/..." autocomplete="off" spellcheck="false"></label>
+<a class="primary" id="yt-studio" target="_blank" rel="noopener noreferrer" href="https://studio.youtube.com/" style="display:inline-block;text-align:center;text-decoration:none">เปิด YouTube Studio ↗</a>
+<p id="yt-link-status" class="status" role="status"></p>
+<p class="note">เข้าสู่บัญชีเจ้าของช่อง → เนื้อหา → เมนู ⋮ ของคลิป → ดาวน์โหลด (MP4) หรือใช้ <a target="_blank" rel="noopener noreferrer" href="https://takeout.google.com/">Google Takeout</a> สำหรับไฟล์ต้นฉบับหลายรายการ <a target="_blank" rel="noopener noreferrer" href="https://support.google.com/youtube/answer/56100?hl=th">วิธีดาวน์โหลดทางการ</a></p>
+<h3>2. แปลงไฟล์ในเครื่อง (ถ้าต้องการ)</h3>
+<label>เลือกวิดีโอ<input type="file" id="mp4-file" accept="video/*,.mp4,.mov,.mkv,.webm,.avi,.m4v,.ts"></label><p id="mp4-info" class="note">ยังไม่ได้เลือกไฟล์</p>
+<label>ความละเอียด<select id="mp4-quality"><option value="0">คงความละเอียดต้นฉบับ</option><option value="1080">สูงสุด 1080p</option><option value="720">สูงสุด 720p</option><option value="480">สูงสุด 480p</option></select></label>
+<label><input id="mp4-rights" type="checkbox"> ฉันเป็นเจ้าของไฟล์หรือได้รับสิทธิ์ให้แปลงไฟล์นี้</label>
+<div class="row"><button type="button" class="primary" id="mp4-convert" disabled>แปลงเป็น MP4</button><button type="button" id="mp4-cancel" hidden disabled>ยกเลิก</button></div>
+<progress id="mp4-progress" max="100" value="0" style="width:100%;accent-color:#8a61c9"></progress><p id="mp4-status" class="status" role="status"></p>
+</div><div class="preview"><div style="font-size:2.8rem" aria-hidden="true">🎬</div><strong>MP4 พร้อมนำไปตัดต่อ</strong><p class="note">แปลงในเบราว์เซอร์ ไม่อัปโหลดคลิปไปเซิร์ฟเวอร์ ขนาดไฟล์สูงสุด 200 MB ขึ้นอยู่กับความสามารถของอุปกรณ์และเบราว์เซอร์</p><video id="mp4-preview" hidden controls playsinline style="width:100%;max-height:360px;border-radius:12px;background:#171322"></video><a class="primary" id="mp4-save" hidden download style="display:inline-block;text-decoration:none;text-align:center">ดาวน์โหลด MP4</a><p class="note">เครื่องมือนี้ไม่ดึงวิดีโอจากลิงก์ YouTube โดยตรง และไม่ข้ามข้อจำกัดการดาวน์โหลด</p></div></div></section>
 </main>
 <footer><span>ข้อความ รูป และเอกสารประมวลผลในอุปกรณ์</span><span>กล่องเครื่องมือ</span></footer>
 </div>
@@ -2509,7 +2527,7 @@ var qrcode = function() {
 </script>
 <script>"use strict";
 const $=id=>document.getElementById(id);
-const tabs=['qr','resize','timer','pdf','a4-two','poster'];
+const tabs=['qr','resize','timer','pdf','a4-two','poster','youtube-mp4'];
 function route(){
  const name=tabs.includes(location.hash.slice(1))?location.hash.slice(1):'qr';
  tabs.forEach(tab=>{ $('panel-'+tab).hidden=tab!==name; const a=document.querySelector('[data-tab="'+tab+'"]'); if(tab===name)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
@@ -2658,5 +2676,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&board.classList.con
 <script src="pdf-tools.js"></script>
 <script src="a4-two.js"></script>
 <script src="poster.js"></script>
+<script src="youtube-mp4.js"></script>
 <script src="install.js"></script>
 </body></html>
