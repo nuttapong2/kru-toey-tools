@@ -1,8 +1,8 @@
 "use strict";
 const prefix='kru-toey-tools:';
-const cacheName=prefix+'toolbox-20261224-v7';
+const cacheName=prefix+'toolbox-20261224-v8';
 const base=self.registration.scope;
-const relative=['','index.html','manifest.webmanifest','install.js','pastel-logo.png','pastel-192.png','pastel-512.png','pastel-maskable-512.png','pastel-apple-180.png','pdf-tools.js','a4-two.js','poster.js','youtube-mp4.js','vendor/pdf.min.mjs','vendor/pdf.worker.min.mjs','vendor/pdf-lib.min.js'];
+const relative=['','index.html','manifest.webmanifest','install.js','pastel-logo.png','pastel-192.png','pastel-512.png','pastel-maskable-512.png','pastel-apple-180.png','pdf-tools.js','a4-two.js','poster.js','media-convert.js','vendor/pdf.min.mjs','vendor/pdf.worker.min.mjs','vendor/pdf-lib.min.js'];
 const resources=new Set(relative.map(p=>new URL(p,base).href));
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{
