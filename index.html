@@ -89,6 +89,48 @@ footer{margin-top:10px;padding-top:15px;border-top:1px solid #e8e0f2;color:#6057
 @media(min-width:651px) and (max-width:860px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:650px){.cards .card[data-tab=a4-two]{grid-column:auto}}
 
+
+[data-tab=random],#panel-random{--tool:#7351bd;--tool-dark:#503291;--tool-wash:#f2e7ff;--tool-border:#dcd0fa}
+@media(min-width:861px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#panel-random .rand-layout{display:grid;grid-template-columns:minmax(230px,.8fr) minmax(0,1.2fr);gap:20px;align-items:start}
+.rand-settings{display:grid;gap:12px;padding:16px;border-radius:18px;background:#faf7ff;border:1px solid #e8dafa}
+.rand-settings h3{color:#4c3681;font-size:1.05rem}
+.rand-settings .rand-range{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rand-settings input{min-width:0}
+.rand-stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.rand-stat div{text-align:center;background:white;border:1px solid #e4d9fb;border-radius:12px;padding:8px 3px;color:#5e497e;font-size:.77rem}
+.rand-stat strong{display:block;line-height:1.2;font-size:clamp(1.25rem,4vw,1.8rem);color:#503291;font-variant-numeric:tabular-nums}
+.rand-progress{height:12px;width:100%;accent-color:#845fce;border:none;margin:0;appearance:none;background:#e7ddf7;border-radius:100px;overflow:hidden}
+.rand-progress::-webkit-progress-bar{background:#e7ddf7}.rand-progress::-webkit-progress-value{background:linear-gradient(90deg,#9e80ea,#67c9b4);border-radius:100px}.rand-progress::-moz-progress-bar{background:linear-gradient(90deg,#9e80ea,#67c9b4)}
+.rand-stage{position:relative;text-align:center;overflow:hidden;border:1px solid #e6cffa;border-radius:22px;background:radial-gradient(circle at 20% 5%,#fff4d4,transparent 47%),radial-gradient(circle at 90% 10%,#f5d6f7,transparent 45%),linear-gradient(140deg,#f1e7ff,#dcf6f2);padding:18px 14px 20px}
+.rand-stage .rand-label{color:#64468f;font-weight:800;font-size:.85rem;letter-spacing:.03em}
+.rand-machine{display:block;width:160px;height:132px;margin:3px auto 0;overflow:visible}
+.rand-stage.rolling .rand-ball-a{animation:rbounce .25s alternate infinite ease-out}
+.rand-stage.rolling .rand-ball-b{animation:rbounce .31s alternate infinite ease-out .1s}
+.rand-stage.rolling .rand-ball-c{animation:rbounce .23s alternate infinite ease-out .18s}
+@keyframes rbounce{from{transform:translateY(0)}to{transform:translateY(-25px) rotate(5deg)}}
+.rand-result{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;max-height:340px;overflow:auto;padding:10px 3px;min-height:94px}
+.rand-result .rand-empty{font-size:1.05rem;font-weight:700;color:#71579e}
+.rand-chip{display:inline-grid;place-items:center;font-weight:900;font-variant-numeric:tabular-nums;min-width:60px;min-height:60px;padding:9px 13px;border-radius:20px;border:2px solid #fff;box-shadow:0 5px 0 #8a6bc020,0 9px 18px #8058b418;font-size:clamp(1.55rem,4.8vw,2.8rem);line-height:1.15;background:#fff;color:#53328d;overflow-wrap:anywhere;max-width:100%}
+.rand-result.single .rand-chip{font-size:clamp(3.5rem,12vw,6rem);border-radius:27px;padding:14px 24px;min-width:118px;min-height:102px}
+.rand-chip:nth-child(4n+2){background:#fff0cb;color:#735016}.rand-chip:nth-child(4n+3){background:#d5f5e9;color:#126d57}.rand-chip:nth-child(4n){background:#ffe1ec;color:#9a3159}
+.rand-chip.reveal{animation:rpop .35s cubic-bezier(.2,.9,.26,1.35) both}
+@keyframes rpop{from{opacity:0;transform:scale(.55) translateY(15px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.rand-stage .primary{width:min(100%,360px);font-size:1.25rem;min-height:56px;border-radius:19px;box-shadow:0 5px 0 #503291;position:relative}
+.rand-stage .primary:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 #503291}
+.rand-stage .primary:disabled{box-shadow:none}
+.rand-history{margin-top:20px;border:1px solid #dfd2f7;border-radius:18px;padding:15px;background:#fcfaff}
+.rand-history h3{font-size:1.05rem;color:#503291}
+.rand-history .rh-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.rand-history ol{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px;max-height:350px;overflow:auto}
+.rand-history li{padding:10px 12px;border:1px solid #eadff8;border-radius:12px;background:white;overflow-wrap:anywhere}
+.rand-history li b{color:#7154ad;margin-right:7px}
+.rand-history .note{margin-top:7px}
+.rand-status{margin-top:10px;color:#503291;font-weight:700;min-height:2em}
+.rand-status.error{color:#a01635}
+@media(max-width:680px){#panel-random .rand-layout{grid-template-columns:1fr;gap:12px}.rand-settings{padding:12px;gap:9px}.rand-stage{padding:10px 10px 15px}.rand-machine{width:125px;height:106px}.rand-result{min-height:70px}.rand-chip{min-width:48px;min-height:48px;padding:7px 9px;border-radius:15px}.rand-result.single .rand-chip{font-size:3.5rem;min-height:84px}.rand-stage .primary{width:100%}}
+@media(prefers-reduced-motion:reduce){.rand-stage *{animation:none!important}}
+
 </style>
 </head>
 <body><div class="wrap">
@@ -103,6 +145,7 @@ footer{margin-top:10px;padding-top:15px;border-top:1px solid #e8e0f2;color:#6057
 <a class="card" href="#pdf" data-tab="pdf"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M6 3h8l4 4v14H6zM14 3v5h4m-9 4h6m-6 4h6"/></svg></span><strong>แปลง PDF</strong><small>PDF รูปภาพ และ Word</small></a>
 <a class="card" href="#a4-two" data-tab="a4-two"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 7v2m0 2v2m0 2v2M6 9h3m-3 3h3m6-3h3m-3 3h3"/></svg></span><strong>จัดใบงาน A4 สองชุด</strong><small>พิมพ์แผ่นเดียว ตัดใช้ได้สองใบ</small></a>
 <a class="card" href="#poster" data-tab="poster"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></span><strong>พิมพ์โปสเตอร์หลายแผ่น</strong><small>แบ่ง A4 แล้วนำมาต่อ</small></a>
+<a class="card" href="#random" data-tab="random"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="7.5" cy="7.5" r="1" fill="currentColor"/><circle cx="16.5" cy="7.5" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="7.5" cy="16.5" r="1" fill="currentColor"/><circle cx="16.5" cy="16.5" r="1" fill="currentColor"/></svg></span><strong>สุ่มเลขไม่ซ้ำ</strong><small>สุ่มสนุก เลือกจำนวนต่อรอบ</small></a>
 </nav>
 <main>
 <section class="panel" id="panel-qr" aria-labelledby="qr-title"><h2 id="qr-title">สร้างคิวอาร์โค้ด</h2><p class="sub">วางลิงก์หรือข้อความ แล้วดาวน์โหลดภาพได้ทันที</p>
@@ -181,6 +224,29 @@ footer{margin-top:10px;padding-top:15px;border-top:1px solid #e8e0f2;color:#6057
 <p class="status" id="poster-status" role="status"></p>
 <p class="note">ขอบกระดาษ 10 มม. · สูงสุด 36 แผ่น · ไฟล์ไม่ถูกอัปโหลด<br>ตอนพิมพ์เลือก A4 และขนาดจริง 100% ปิดตัวเลือก “พอดีหน้า”<br>ตอนต่อให้ตัดขอบขาวด้านที่จะต่อ แล้วซ้อนส่วนของภาพที่ซ้ำกันให้ตรง</p>
 </div><div class="preview"><p id="poster-empty">เลือกไฟล์เพื่อดูภาพรวมและรอยต่อ</p><strong id="poster-summary" hidden></strong><canvas id="poster-canvas" style="display:block;max-width:100%;width:auto;height:auto;border:1px solid #e2d9ef;border-radius:8px;background:white" aria-label="ภาพรวมโปสเตอร์และแนวรอยต่อกระดาษ" hidden></canvas><p class="note" id="poster-hint" hidden>เส้นฟ้าแสดงรอยต่อในตัวอย่าง เลขแผ่นใน PDF เรียงจากซ้ายไปขวา ทีละแถวจากบนลงล่าง</p></div></div>
+</section>
+<section class="panel" id="panel-random" aria-labelledby="random-title" hidden>
+<h2 id="random-title">🎲 เครื่องสุ่มเลขมหาสนุก</h2><p class="sub">จับฉลากเลขที่แบบไม่ซ้ำ จับได้ทีละหลายเลขจนหมดชุด!</p>
+<div class="rand-layout">
+<div class="rand-settings">
+<h3>ตั้งค่าการสุ่ม</h3>
+<div class="rand-range"><label>เลขเริ่มต้น<input id="rand-min" type="number" inputmode="numeric" step="1" min="-999999" max="999999" value="1"></label><label>เลขสุดท้าย<input id="rand-max" type="number" inputmode="numeric" step="1" min="-999999" max="999999" value="40"></label></div>
+<label>สุ่มกี่เลขต่อรอบ<input id="rand-count" type="number" inputmode="numeric" step="1" min="1" max="10000" value="1"></label>
+<p class="note">กำหนดช่วงได้สูงสุด 10,000 เลข · ถ้าเหลือน้อยกว่าที่เลือก จะสุ่มเท่าที่เหลือ</p>
+<div class="rand-stat"><div><strong id="rand-total">40</strong>ทั้งหมด</div><div><strong id="rand-drawn">0</strong>สุ่มแล้ว</div><div><strong id="rand-left">40</strong>เหลือ</div></div>
+<progress class="rand-progress" id="rand-progress" value="0" max="40" aria-label="ความคืบหน้าการสุ่ม"></progress>
+<button type="button" id="rand-reset">↻ เริ่มชุดใหม่</button>
+<p class="note">หลังเริ่มสุ่ม เปลี่ยนจำนวนต่อรอบได้ แต่เปลี่ยนช่วงเลขต้องเริ่มชุดใหม่</p>
+</div>
+<div class="rand-stage" id="rand-stage">
+<div class="rand-label" id="rand-round">พร้อมสุ่ม!</div>
+<svg class="rand-machine" viewBox="0 0 170 142" aria-hidden="true" focusable="false"><ellipse cx="85" cy="135" rx="64" ry="6" fill="#9b7ecb" opacity=".17"/><path d="M16 28h15m-7.5-7.5v15M139 21h16m-8-8v16" stroke="#a783e6" stroke-width="3" stroke-linecap="round"/><circle cx="38" cy="10" r="3" fill="#ffc96d"/><circle cx="150" cy="66" r="4" fill="#7acfc0"/><rect x="61" y="9" width="48" height="13" rx="6" fill="#a783e6" stroke="#7750bb" stroke-width="2.5"/><ellipse cx="85" cy="62" rx="57" ry="45" fill="#fff" fill-opacity=".8" stroke="#9979d3" stroke-width="3"/><path d="M45 42c5-11 18-16 28-17" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle class="rand-ball-a" cx="57" cy="77" r="16" fill="#f8bbdc" stroke="#b96d9d" stroke-width="2"/><circle class="rand-ball-b" cx="85" cy="81" r="16" fill="#ffdf94" stroke="#b98c42" stroke-width="2"/><circle class="rand-ball-c" cx="112" cy="72" r="16" fill="#b0ecda" stroke="#58b39c" stroke-width="2"/><g fill="#fff" opacity=".65"><circle cx="52" cy="72" r="5"/><circle cx="80" cy="76" r="5"/><circle cx="107" cy="67" r="5"/></g><rect x="29" y="92" width="112" height="40" rx="13" fill="#a98aef" stroke="#7954bc" stroke-width="3"/><circle cx="65" cy="109" r="3.5" fill="#493078"/><circle cx="104" cy="109" r="3.5" fill="#493078"/><path d="M78 116q7 8 14 0" stroke="#493078" stroke-width="2.5" fill="none" stroke-linecap="round"/><ellipse cx="54" cy="116" rx="6" ry="3" fill="#f1b8e9"/><ellipse cx="115" cy="116" rx="6" ry="3" fill="#f1b8e9"/></svg>
+<div class="rand-result" id="rand-result" aria-live="polite"><span class="rand-empty">เลขที่ออกจะมาอยู่ตรงนี้ ✨</span></div>
+<button class="primary" type="button" id="rand-go">🎲 สุ่มเลย!</button>
+<p class="rand-status" id="rand-status" role="status" aria-live="polite">พร้อมจับฉลาก</p>
+</div>
+</div>
+<div class="rand-history"><div class="rh-head"><h3>📋 ประวัติการสุ่ม</h3><button type="button" id="rand-copy" disabled>คัดลอกผลทั้งหมด</button></div><ol id="rand-history"></ol><p id="rand-history-note" class="note">ยังไม่มีผลการสุ่ม</p></div>
 </section>
 </main>
 <footer><span>ข้อความ รูป และเอกสารประมวลผลในอุปกรณ์</span><span>กล่องเครื่องมือ</span></footer>
@@ -2509,7 +2575,7 @@ var qrcode = function() {
 </script>
 <script>"use strict";
 const $=id=>document.getElementById(id);
-const tabs=['qr','resize','timer','pdf','a4-two','poster'];
+const tabs=['qr','resize','timer','pdf','a4-two','poster','random'];
 function route(){
  const name=tabs.includes(location.hash.slice(1))?location.hash.slice(1):'qr';
  tabs.forEach(tab=>{ $('panel-'+tab).hidden=tab!==name; const a=document.querySelector('[data-tab="'+tab+'"]'); if(tab===name)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
@@ -2658,5 +2724,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&board.classList.con
 <script src="pdf-tools.js"></script>
 <script src="a4-two.js"></script>
 <script src="poster.js"></script>
+<script src="random.js"></script>
 <script src="install.js"></script>
 </body></html>
