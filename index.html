@@ -131,6 +131,49 @@ footer{margin-top:10px;padding-top:15px;border-top:1px solid #e8e0f2;color:#6057
 @media(max-width:680px){#panel-random .rand-layout{grid-template-columns:1fr;gap:12px}.rand-settings{padding:12px;gap:9px}.rand-stage{padding:10px 10px 15px}.rand-machine{width:125px;height:106px}.rand-result{min-height:70px}.rand-chip{min-width:48px;min-height:48px;padding:7px 9px;border-radius:15px}.rand-result.single .rand-chip{font-size:3.5rem;min-height:84px}.rand-stage .primary{width:100%}}
 @media(prefers-reduced-motion:reduce){.rand-stage *{animation:none!important}}
 
+[data-tab=wheel],#panel-wheel{--tool:#d45184;--tool-dark:#963358;--tool-wash:#fff0f5;--tool-border:#f5c6d9}
+#panel-wheel .wh-layout{display:grid;grid-template-columns:minmax(230px,.82fr) minmax(0,1.18fr);gap:20px;align-items:start}
+#panel-wheel .wh-settings{display:grid;gap:12px;padding:17px;background:#fff7fb;border:1px solid #f3d3e0;border-radius:20px}
+#panel-wheel .wh-settings h3,#panel-wheel .wh-history h3{margin:0;color:#963358}
+#panel-wheel textarea{width:100%;min-height:140px;resize:vertical;font-size:.95rem}
+#panel-wheel .wh-range{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#panel-wheel .wh-range input{width:100%;min-width:0}
+#panel-wheel .wh-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#panel-wheel .wh-row button{flex:1;min-width:110px}
+#panel-wheel .wh-check{display:flex;align-items:center;gap:10px;font-size:.94rem}
+#panel-wheel .wh-check input{width:20px;height:20px;accent-color:#d45184}
+#panel-wheel .wh-stage{position:relative;isolation:isolate;text-align:center;border-radius:23px;padding:16px 18px 19px;background:radial-gradient(circle at 16% 20%,#fff7c8 0,transparent 31%),radial-gradient(circle at 93% 80%,#d9fbef 0,transparent 35%),linear-gradient(145deg,#fbe3ef,#f1eaff 70%);border:1px solid #efcce2;overflow:hidden}
+#panel-wheel .wh-top{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;font-weight:750;color:#81345d}
+#panel-wheel .wh-top span{background:#fff9;border:1px solid #fff;padding:4px 12px;border-radius:99px;font-size:.87rem}
+#panel-wheel .wh-machine{position:relative;width:min(100%,440px);aspect-ratio:1;margin:21px auto 10px;border-radius:50%;background:linear-gradient(140deg,#fff,#f0a5cc 72%,#b36cbd);padding:9px;box-shadow:0 10px 0 #b97ba83d,0 15px 25px #77466626}
+#panel-wheel .wh-disc{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;transform:rotate(0deg);will-change:transform}
+#panel-wheel .wh-pointer{position:absolute;z-index:2;top:-13px;left:50%;width:37px;height:48px;transform:translateX(-50%);background:#8c346c;clip-path:polygon(0 0,100% 0,100% 21%,50% 100%,0 21%);filter:drop-shadow(0 3px 2px #44163b55)}
+#panel-wheel .wh-pointer:after{content:"";position:absolute;inset:4px 5px 9px;background:#fff1fa;clip-path:polygon(0 0,100% 0,100% 21%,50% 100%,0 21%)}
+#panel-wheel .wh-hub{position:absolute;z-index:1;top:50%;left:50%;transform:translate(-50%,-50%);width:16%;aspect-ratio:1;display:grid;place-items:center;background:linear-gradient(145deg,#fff,#fce9f3);border:4px solid #fff;border-radius:50%;color:#9e3e77;font-size:clamp(20px,5vw,32px);box-shadow:0 3px 10px #67204d44;pointer-events:none}
+#panel-wheel .wh-result{position:relative;background:#fff9;border:1px solid #fff;border-radius:18px;padding:10px;margin:12px 0 10px;min-height:74px;display:grid;align-content:center;gap:2px}
+#panel-wheel .wh-result small{color:#81345d;font-weight:700}
+#panel-wheel .wh-result strong{font-size:clamp(1.55rem,5vw,2.8rem);line-height:1.3;color:#8e3567;overflow-wrap:anywhere}
+#panel-wheel .wh-result.win{animation:wh-pop .42s ease-out;background:#fff7ce;border-color:#f2d58a}
+@keyframes wh-pop{0%{transform:scale(.82)}65%{transform:scale(1.035)}100%{transform:scale(1)}}
+#panel-wheel .wh-spin{width:100%;font-weight:800;font-size:1.15rem;padding:13px 18px;background:linear-gradient(120deg,#bd4277,#9e4bcc);border:0;color:white;box-shadow:0 4px 0 #763b8e}
+#panel-wheel .wh-spin:disabled{opacity:.55;box-shadow:none}
+#panel-wheel .wh-status{margin:12px 0 0;min-height:1.6em;color:#6b4361;font-size:.94rem}
+#panel-wheel .wh-history{margin-top:18px;border-radius:17px;background:#fff;border:1px solid #ebdae6;padding:14px}
+#panel-wheel .wh-history-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#panel-wheel .wh-history ol{padding-left:26px;max-height:240px;overflow:auto;overflow-wrap:anywhere;margin:12px 0}
+#panel-wheel .wh-history li{padding:6px 3px;border-bottom:1px dashed #f2dce9;color:#753c60}
+#panel-wheel .wh-history li::marker{color:#b65490;font-weight:750}
+#panel-wheel .wh-confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+#panel-wheel .wh-confetti span{position:absolute;top:-15px;left:var(--x);width:9px;height:15px;background:var(--c);border-radius:3px;animation:wh-fall 1.35s ease-in both;animation-delay:var(--d);transform:rotate(var(--r))}
+@keyframes wh-fall{to{transform:translateY(650px) rotate(530deg);opacity:0}}
+#panel-wheel .wh-stage:fullscreen,#panel-wheel .wh-stage.wh-expanded{display:flex;flex-direction:column;justify-content:center;align-items:center;border-radius:0;padding:20px;overflow:auto;background:linear-gradient(135deg,#fbe3ef,#efe7ff)}
+#panel-wheel .wh-stage.wh-expanded{position:fixed;inset:0;z-index:9999}
+#panel-wheel .wh-stage:fullscreen .wh-machine,#panel-wheel .wh-stage.wh-expanded .wh-machine{width:min(74vw,49vh,500px)}
+#panel-wheel .wh-stage:fullscreen .wh-result,#panel-wheel .wh-stage.wh-expanded .wh-result{width:min(90vw,600px)}
+#panel-wheel .wh-stage:fullscreen .wh-spin,#panel-wheel .wh-stage.wh-expanded .wh-spin{width:min(90vw,500px)}
+@media(max-width:680px){#panel-wheel .wh-layout{grid-template-columns:1fr}#panel-wheel .wh-stage{padding:15px 12px}#panel-wheel .wh-machine{width:min(95%,370px)}}
+@media(prefers-reduced-motion:reduce){#panel-wheel .wh-result.win,#panel-wheel .wh-confetti span{animation:none!important}}
+
 </style>
 </head>
 <body><div class="wrap">
@@ -146,6 +189,7 @@ footer{margin-top:10px;padding-top:15px;border-top:1px solid #e8e0f2;color:#6057
 <a class="card" href="#a4-two" data-tab="a4-two"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 7v2m0 2v2m0 2v2M6 9h3m-3 3h3m6-3h3m-3 3h3"/></svg></span><strong>จัดใบงาน A4 สองชุด</strong><small>พิมพ์แผ่นเดียว ตัดใช้ได้สองใบ</small></a>
 <a class="card" href="#poster" data-tab="poster"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></span><strong>พิมพ์โปสเตอร์หลายแผ่น</strong><small>แบ่ง A4 แล้วนำมาต่อ</small></a>
 <a class="card" href="#random" data-tab="random"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="7.5" cy="7.5" r="1" fill="currentColor"/><circle cx="16.5" cy="7.5" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="7.5" cy="16.5" r="1" fill="currentColor"/><circle cx="16.5" cy="16.5" r="1" fill="currentColor"/></svg></span><strong>สุ่มเลขไม่ซ้ำ</strong><small>สุ่มสนุก เลือกจำนวนต่อรอบ</small></a>
+<a class="card" href="#wheel" data-tab="wheel"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M5.6 18.4 18.4 5.6"/><circle cx="12" cy="12" r="2.2" fill="white"/><path d="m10 2 2 4 2-4" fill="currentColor"/></svg></span><strong>วงล้อสุ่มมหาสนุก</strong><small>หมุนสุ่มชื่อหรือเลข</small></a>
 </nav>
 <main>
 <section class="panel" id="panel-qr" aria-labelledby="qr-title"><h2 id="qr-title">สร้างคิวอาร์โค้ด</h2><p class="sub">วางลิงก์หรือข้อความ แล้วดาวน์โหลดภาพได้ทันที</p>
@@ -247,6 +291,32 @@ footer{margin-top:10px;padding-top:15px;border-top:1px solid #e8e0f2;color:#6057
 </div>
 </div>
 <div class="rand-history"><div class="rh-head"><h3>📋 ประวัติการสุ่ม</h3><button type="button" id="rand-copy" disabled>คัดลอกผลทั้งหมด</button></div><ol id="rand-history"></ol><p id="rand-history-note" class="note">ยังไม่มีผลการสุ่ม</p></div>
+</section>
+<section class="panel" id="panel-wheel" aria-labelledby="wheel-title" hidden>
+<h2 id="wheel-title">🎡 วงล้อสุ่มมหาสนุก</h2><p class="sub">หมุนวงล้อสีลูกกวาด ลุ้นว่าใครจะได้เป็นผู้โชคดี!</p>
+<div class="wh-layout">
+<div class="wh-settings">
+<h3>✨ ตั้งค่าวงล้อ</h3>
+<div class="wh-range"><label>เลขเริ่มต้น<input id="wh-min" type="number" value="1" min="-999999" max="999999" step="1"></label><label>เลขสุดท้าย<input id="wh-max" type="number" value="40" min="-999999" max="999999" step="1"></label></div>
+<button type="button" id="wh-make">สร้างรายการเลข</button>
+<label>หรือพิมพ์ชื่อ / ตัวเลือก (หนึ่งรายการต่อบรรทัด)<textarea id="wh-input" rows="6" spellcheck="false" placeholder="เช่น มะลิ&#10;ใบข้าว&#10;ต้นกล้า"></textarea></label>
+<p class="note" id="wh-input-note">รองรับ 1–100 รายการไม่ซ้ำ</p>
+<button type="button" id="wh-apply">ใช้รายการนี้</button>
+<label class="wh-check"><input type="checkbox" id="wh-no-repeat" checked> ตัดรายการที่ออกแล้ว (สุ่มจนหมด)</label>
+<button type="button" id="wh-reset">↻ เริ่มชุดใหม่</button>
+<p class="note">เปลี่ยนรายการหรือเริ่มชุดใหม่จะล้างประวัติเดิม</p>
+</div>
+<div class="wh-stage" id="wh-stage">
+<div class="wh-top"><span>🎟️ ทั้งหมด <strong id="wh-total">40</strong></span><span>🎉 ออกแล้ว <strong id="wh-drawn">0</strong></span><span>เหลือ <strong id="wh-left">40</strong></span></div>
+<div class="wh-machine"><div class="wh-pointer" aria-hidden="true"></div><svg class="wh-disc" id="wh-disc" viewBox="0 0 400 400" role="img" aria-label="วงล้อตัวเลือก"></svg><div class="wh-hub" aria-hidden="true">★</div></div>
+<div class="wh-result" id="wh-result-box" aria-live="polite"><small id="wh-result-label">ผู้โชคดีคือ...</small><strong id="wh-result">?</strong></div>
+<button type="button" class="primary wh-spin" id="wh-spin">🎡 หมุนวงล้อ!</button>
+<p class="wh-status" id="wh-status" role="status">พร้อมหมุนแล้ว</p>
+<button type="button" id="wh-full" aria-label="เปิดวงล้อเต็มจอ">⛶ เต็มจอ</button>
+<div class="wh-confetti" id="wh-confetti" aria-hidden="true"></div>
+</div>
+</div>
+<div class="wh-history"><div class="wh-history-head"><h3>🎊 ผลการหมุนแต่ละรอบ</h3><button type="button" id="wh-copy" disabled>คัดลอกผล</button></div><ol id="wh-history"></ol><p id="wh-empty" class="note">ยังไม่มีผลการหมุน</p></div>
 </section>
 </main>
 <footer><span>ข้อความ รูป และเอกสารประมวลผลในอุปกรณ์</span><span>กล่องเครื่องมือ</span></footer>
@@ -2575,7 +2645,7 @@ var qrcode = function() {
 </script>
 <script>"use strict";
 const $=id=>document.getElementById(id);
-const tabs=['qr','resize','timer','pdf','a4-two','poster','random'];
+const tabs=['qr','resize','timer','pdf','a4-two','poster','random','wheel'];
 function route(){
  const name=tabs.includes(location.hash.slice(1))?location.hash.slice(1):'qr';
  tabs.forEach(tab=>{ $('panel-'+tab).hidden=tab!==name; const a=document.querySelector('[data-tab="'+tab+'"]'); if(tab===name)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
@@ -2725,5 +2795,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&board.classList.con
 <script src="a4-two.js"></script>
 <script src="poster.js"></script>
 <script src="random.js"></script>
+<script src="wheel.js"></script>
 <script src="install.js"></script>
 </body></html>
