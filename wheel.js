@@ -133,6 +133,7 @@ function spin(){
  const landing=(((-i*step+jitter)%360)+360)%360;
  spinning=true;drawWheel(pool);result("…","กำลังลุ้น!");$("status").textContent="วงล้อกำลังหมุน…";update();
  const d=$("disc"),duration=reduced()?0:3450;
+ window.ToolboxGameAudio?.start("wh",duration);
  void d.getBoundingClientRect();d.style.transition=duration?"transform "+duration+"ms cubic-bezier(.12,.7,.13,1)":"none";
  d.style.transform="rotate("+(360*5+landing)+"deg)";
  let settled=false;
@@ -144,7 +145,7 @@ function spin(){
   $("result-box").classList.add("win");update();
   const remaining=eligible().length;
   $("status").textContent=state.noRepeat?(remaining?"ตัดรายการนี้แล้ว วงล้อรอบถัดไปเหลือ "+remaining+" รายการ":"ครบทุกตัวเลือกแล้ว! กดเริ่มชุดใหม่เพื่อเล่นอีกครั้ง"):"หมุนอีกครั้งได้เลย";
-  confetti();
+  confetti();window.ToolboxGameAudio?.finish("wh",!remaining);
  };
  const onEnd=e=>{if(e.target===d&&e.propertyName==="transform")finish()};
  d.addEventListener("transitionend",onEnd);

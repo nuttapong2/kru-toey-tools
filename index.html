@@ -174,6 +174,11 @@ footer{margin-top:10px;padding-top:15px;border-top:1px solid #e8e0f2;color:#6057
 @media(max-width:680px){#panel-wheel .wh-layout{grid-template-columns:1fr}#panel-wheel .wh-stage{padding:15px 12px}#panel-wheel .wh-machine{width:min(95%,370px)}}
 @media(prefers-reduced-motion:reduce){#panel-wheel .wh-result.win,#panel-wheel .wh-confetti span{animation:none!important}}
 
+#panel-random .game-sound,#panel-wheel .game-sound{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:99px;padding:7px 14px;min-height:39px;font-size:.9rem;font-weight:750;background:#fff9;border:1px solid var(--tool-border);color:var(--tool-dark);margin:4px 3px 0;box-shadow:none}
+#panel-random .game-sound[aria-pressed=false],#panel-wheel .game-sound[aria-pressed=false]{opacity:.72;background:#fff7}
+#panel-wheel .wh-stage:fullscreen .wh-controls,#panel-wheel .wh-stage.wh-expanded .wh-controls{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+#panel-wheel .wh-controls{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap}
+
 </style>
 </head>
 <body><div class="wrap">
@@ -288,6 +293,7 @@ footer{margin-top:10px;padding-top:15px;border-top:1px solid #e8e0f2;color:#6057
 <div class="rand-result" id="rand-result" aria-live="polite"><span class="rand-empty">เลขที่ออกจะมาอยู่ตรงนี้ ✨</span></div>
 <button class="primary" type="button" id="rand-go">🎲 สุ่มเลย!</button>
 <p class="rand-status" id="rand-status" role="status" aria-live="polite">พร้อมจับฉลาก</p>
+<button type="button" class="game-sound" id="rand-sound" aria-pressed="true" aria-label="เสียงเกมสุ่มเลข">🔊 เปิดเสียง</button>
 </div>
 </div>
 <div class="rand-history"><div class="rh-head"><h3>📋 ประวัติการสุ่ม</h3><button type="button" id="rand-copy" disabled>คัดลอกผลทั้งหมด</button></div><ol id="rand-history"></ol><p id="rand-history-note" class="note">ยังไม่มีผลการสุ่ม</p></div>
@@ -312,7 +318,7 @@ footer{margin-top:10px;padding-top:15px;border-top:1px solid #e8e0f2;color:#6057
 <div class="wh-result" id="wh-result-box" aria-live="polite"><small id="wh-result-label">ผู้โชคดีคือ...</small><strong id="wh-result">?</strong></div>
 <button type="button" class="primary wh-spin" id="wh-spin">🎡 หมุนวงล้อ!</button>
 <p class="wh-status" id="wh-status" role="status">พร้อมหมุนแล้ว</p>
-<button type="button" id="wh-full" aria-label="เปิดวงล้อเต็มจอ">⛶ เต็มจอ</button>
+<div class="wh-controls"><button type="button" id="wh-full" aria-label="เปิดวงล้อเต็มจอ">⛶ เต็มจอ</button><button type="button" class="game-sound" id="wh-sound" aria-pressed="true" aria-label="เสียงเกมวงล้อ">🔊 เปิดเสียง</button></div>
 <div class="wh-confetti" id="wh-confetti" aria-hidden="true"></div>
 </div>
 </div>
@@ -2794,7 +2800,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&board.classList.con
 <script src="pdf-tools.js"></script>
 <script src="a4-two.js"></script>
 <script src="poster.js"></script>
-<script src="random.js"></script>
-<script src="wheel.js"></script>
+<script src="game-sounds.js?v=12"></script>
+<script src="random.js?v=12"></script>
+<script src="wheel.js?v=12"></script>
 <script src="install.js"></script>
 </body></html>

@@ -72,13 +72,16 @@ function draw(){
  const k=Math.min(number(el.count),pool.length);
  busy=true;locked=true;stats();el.stage.classList.add("rolling");el.round.textContent="กำลังจับฉลากรอบ "+(history.length+1);
  el.result.replaceChildren();const hint=document.createElement("span");hint.className="rand-empty";hint.textContent="🔮 กำลังสุ่ม "+k+" เลข…";el.result.append(hint);say("รอลุ้น!");
+ const duration=matchMedia("(prefers-reduced-motion: reduce)").matches?0:780;
+ window.ToolboxGameAudio?.start("rand",duration);
  const finish=()=>{
   const nums=[];
   for(let i=0;i<k;i++){const j=randIndex(pool.length);nums.push(pool[j]);pool[j]=pool[pool.length-1];pool.pop();}
   history.push(nums);busy=false;el.stage.classList.remove("rolling");el.round.textContent="ผลรอบที่ "+history.length;showResult(nums,true);drawHistory();save();stats();
   say(pool.length?"ออกแล้ว "+k+" เลข! เหลืออีก "+pool.length+" เลข":"🎉 สุ่มครบทุกเลขแล้ว ไม่มีเลขซ้ำ!");
+  window.ToolboxGameAudio?.finish("rand",!pool.length);
  };
- setTimeout(finish,matchMedia("(prefers-reduced-motion: reduce)").matches?0:780);
+ setTimeout(finish,duration);
 }
 function reset(){
  if(busy)return;
