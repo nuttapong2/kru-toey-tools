@@ -179,6 +179,56 @@ footer{margin-top:10px;padding-top:15px;border-top:1px solid #e8e0f2;color:#6057
 #panel-wheel .wh-stage:fullscreen .wh-controls,#panel-wheel .wh-stage.wh-expanded .wh-controls{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
 #panel-wheel .wh-controls{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap}
 
+[data-tab=flip],#panel-flip{--tool:#279e94;--tool-dark:#176b66;--tool-wash:#e5faf4;--tool-border:#bce7db}
+#panel-flip .fc-layout{display:grid;grid-template-columns:minmax(215px,.68fr) minmax(0,1.32fr);gap:18px;align-items:start}
+#panel-flip .fc-settings{display:grid;gap:11px;padding:16px;background:#f2fcf8;border:1px solid #cdeee3;border-radius:20px}
+#panel-flip h3{margin:0;color:#176b66}
+#panel-flip textarea{width:100%;min-height:110px;resize:vertical}
+#panel-flip .fc-range{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#panel-flip .fc-range input{min-width:0;width:100%}
+#panel-flip .fc-stage{min-width:0;text-align:center;position:relative;isolation:isolate;border:1px solid #cce9e5;border-radius:22px;padding:16px;background:radial-gradient(circle at 12% 9%,#fdf5c8,transparent 44%),radial-gradient(circle at 100% 90%,#e3dcff,transparent 44%),linear-gradient(145deg,#e1f7f0,#f3f3ff)}
+#panel-flip .fc-top{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+#panel-flip .fc-top span{background:#fffc;border:1px solid white;border-radius:99px;color:#176b66;padding:4px 10px;font-size:.86rem;font-weight:700}
+#panel-flip .fc-result{border-radius:16px;background:#fff9;border:1px solid white;padding:12px;min-height:76px;display:grid;gap:2px;align-content:center;margin-bottom:14px}
+#panel-flip .fc-result small{font-size:.88rem;color:#276e64;font-weight:750}
+#panel-flip .fc-result strong{font-size:clamp(1.4rem,4vw,2.15rem);line-height:1.25;overflow-wrap:anywhere;color:#176b66}
+#panel-flip .fc-result.win{background:#fff7d5;border-color:#f2d78c;animation:fc-pop .45s ease-out}
+@keyframes fc-pop{0%{transform:scale(.9)}65%{transform:scale(1.025)}100%{transform:scale(1)}}
+#panel-flip .fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:10px;max-height:560px;overflow:auto;padding:4px 2px 9px;scrollbar-width:thin}
+#panel-flip .fc-tile{display:block;position:relative;min-width:0;width:100%;aspect-ratio:.78;perspective:600px;background:none;border:0;padding:0;border-radius:14px;box-shadow:none;cursor:pointer;touch-action:manipulation;color:inherit}
+#panel-flip .fc-tile:disabled{opacity:1;cursor:default}
+#panel-flip .fc-tile:not(:disabled):hover{transform:translateY(-3px)}
+#panel-flip .fc-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.25,1.15)}
+#panel-flip .fc-tile.flipped .fc-inner{transform:rotateY(180deg)}
+#panel-flip .fc-face{position:absolute;inset:0;display:grid;place-items:center;border-radius:13px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+#panel-flip .fc-cover{background:linear-gradient(135deg,#5149a6,#8871df);border:2px solid #fff;box-shadow:0 4px 0 #493d8f;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;gap:3px}
+#panel-flip .fc-tile:nth-child(4n+2) .fc-cover{background:linear-gradient(135deg,#197e82,#41b8a8);box-shadow:0 4px 0 #186864}
+#panel-flip .fc-tile:nth-child(4n+3) .fc-cover{background:linear-gradient(135deg,#b74680,#e78eb1);box-shadow:0 4px 0 #96335e}
+#panel-flip .fc-tile:nth-child(4n) .fc-cover{background:linear-gradient(135deg,#bf792d,#efb96a);box-shadow:0 4px 0 #9e642c}
+#panel-flip .fc-cover:before{content:"";position:absolute;inset:5px;border:1px dashed #ffffff80;border-radius:9px;pointer-events:none}
+#panel-flip .fc-cover b{font-size:clamp(1.65rem,5vw,2.25rem);line-height:1;text-shadow:0 2px #0002;color:#fff3ca}
+#panel-flip .fc-cover small{font-size:.72rem;font-weight:750;opacity:.9}
+#panel-flip .fc-reveal{transform:rotateY(180deg);background:#fff6d6;border:2px solid white;box-shadow:0 4px 0 #c2ad7399;padding:5px;align-content:center;gap:6px}
+#panel-flip .fc-reveal b{color:#57406e;font-size:clamp(.9rem,2.8vw,1.45rem);line-height:1.25;text-align:center;overflow-wrap:anywhere;max-width:100%;max-height:85%;overflow:hidden}
+#panel-flip .fc-reveal small{color:#8a6f94;font-size:.65rem;font-weight:750}
+#panel-flip .fc-tile.latest .fc-reveal{background:#fff0b5;border-color:#f6bc56;box-shadow:0 0 0 2px #ffc658,0 4px 0 #c2ad73}
+#panel-flip .fc-actions{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+#panel-flip .fc-auto{background:linear-gradient(125deg,#217f8d,#6752db);border:0;color:#fff;font-weight:800;flex:1;min-width:120px;box-shadow:0 3px 0 #4a448e}
+#panel-flip .fc-auto:disabled{opacity:.55;box-shadow:none}
+#panel-flip .game-sound,#panel-flip .fc-full{display:inline-flex;justify-content:center;align-items:center;gap:5px;border:1px solid #bce7db;border-radius:99px;padding:7px 12px;background:#fffa;color:#176b66;font-size:.87rem;font-weight:750;margin:4px 0 0}
+#panel-flip .game-sound[aria-pressed=false]{opacity:.68}
+#panel-flip .fc-status{color:#276e64;min-height:1.6em;font-size:.9rem;font-weight:650;margin:11px 0 0}
+#panel-flip .fc-history{background:#fff;border:1px solid #d6eee6;border-radius:16px;padding:15px;margin-top:18px}
+#panel-flip .fc-history-head{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+#panel-flip .fc-history ol{max-height:220px;overflow:auto;padding-left:26px;color:#176b66}
+#panel-flip .fc-history li{border-bottom:1px dashed #d6eee6;padding:5px 4px;overflow-wrap:anywhere}
+#panel-flip .fc-stage:fullscreen,#panel-flip .fc-stage.fc-expanded{background:linear-gradient(150deg,#e1f7f0,#f0e9ff);border:0;border-radius:0;overflow:auto;padding:16px;display:flex;flex-direction:column}
+#panel-flip .fc-stage.fc-expanded{position:fixed;inset:0;z-index:9999}
+#panel-flip .fc-stage:fullscreen .fc-grid,#panel-flip .fc-stage.fc-expanded .fc-grid{max-height:none;flex:1;align-content:start;grid-template-columns:repeat(auto-fill,minmax(90px,1fr))}
+#panel-flip .fc-stage:fullscreen .fc-actions,#panel-flip .fc-stage.fc-expanded .fc-actions{flex-shrink:0}
+@media(max-width:720px){#panel-flip .fc-layout{grid-template-columns:1fr}#panel-flip .fc-stage{padding:12px}#panel-flip .fc-grid{grid-template-columns:repeat(auto-fill,minmax(65px,1fr));gap:8px;max-height:490px}#panel-flip .fc-stage:fullscreen .fc-grid,#panel-flip .fc-stage.fc-expanded .fc-grid{grid-template-columns:repeat(auto-fill,minmax(65px,1fr))}}
+@media(prefers-reduced-motion:reduce){#panel-flip .fc-inner{transition:none!important}#panel-flip .fc-result.win{animation:none!important}}
+
 </style>
 </head>
 <body><div class="wrap">
@@ -195,6 +245,7 @@ footer{margin-top:10px;padding-top:15px;border-top:1px solid #e8e0f2;color:#6057
 <a class="card" href="#poster" data-tab="poster"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></span><strong>พิมพ์โปสเตอร์หลายแผ่น</strong><small>แบ่ง A4 แล้วนำมาต่อ</small></a>
 <a class="card" href="#random" data-tab="random"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="7.5" cy="7.5" r="1" fill="currentColor"/><circle cx="16.5" cy="7.5" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="7.5" cy="16.5" r="1" fill="currentColor"/><circle cx="16.5" cy="16.5" r="1" fill="currentColor"/></svg></span><strong>สุ่มเลขไม่ซ้ำ</strong><small>สุ่มสนุก เลือกจำนวนต่อรอบ</small></a>
 <a class="card" href="#wheel" data-tab="wheel"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M5.6 18.4 18.4 5.6"/><circle cx="12" cy="12" r="2.2" fill="white"/><path d="m10 2 2 4 2-4" fill="currentColor"/></svg></span><strong>วงล้อสุ่มมหาสนุก</strong><small>หมุนสุ่มชื่อหรือเลข</small></a>
+<a class="card" href="#flip" data-tab="flip"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5" y="3" width="15" height="18" rx="3"/><path d="M5 6H3v14q0 2 2 2h11M9 10l3.5-3.5L16 10l-3.5 3.5zM11 17h3"/></svg></span><strong>เปิดการ์ดสุ่ม</strong><small>เลือกการ์ดลุ้นชื่อหรือเลข</small></a>
 </nav>
 <main>
 <section class="panel" id="panel-qr" aria-labelledby="qr-title"><h2 id="qr-title">สร้างคิวอาร์โค้ด</h2><p class="sub">วางลิงก์หรือข้อความ แล้วดาวน์โหลดภาพได้ทันที</p>
@@ -323,6 +374,30 @@ footer{margin-top:10px;padding-top:15px;border-top:1px solid #e8e0f2;color:#6057
 </div>
 </div>
 <div class="wh-history"><div class="wh-history-head"><h3>🎊 ผลการหมุนแต่ละรอบ</h3><button type="button" id="wh-copy" disabled>คัดลอกผล</button></div><ol id="wh-history"></ol><p id="wh-empty" class="note">ยังไม่มีผลการหมุน</p></div>
+</section>
+<section class="panel" id="panel-flip" aria-labelledby="flip-title" hidden>
+<h2 id="flip-title">🃏 เปิดการ์ดมหาสนุก</h2><p class="sub">แตะการ์ดที่ชอบ ลุ้นว่าเบื้องหลังจะเป็นเลขหรือชื่อใคร!</p>
+<div class="fc-layout">
+<div class="fc-settings">
+<h3>🌟 ตั้งค่ากองการ์ด</h3>
+<div class="fc-range"><label>เลขเริ่มต้น<input id="fc-min" type="number" min="-999999" max="999999" step="1" value="1"></label><label>เลขสุดท้าย<input id="fc-max" type="number" min="-999999" max="999999" step="1" value="40"></label></div>
+<button type="button" id="fc-make">สร้างกองเลข</button>
+<label>หรือใส่ชื่อ / ตัวเลือก (หนึ่งรายการต่อบรรทัด)<textarea id="fc-input" rows="5" spellcheck="false" placeholder="มะลิ&#10;ต้นกล้า&#10;ใบข้าว"></textarea></label>
+<p class="note" id="fc-input-note">รองรับ 1–100 รายการไม่ซ้ำ</p>
+<button type="button" id="fc-apply">ใช้รายการนี้</button>
+<label>สุ่มเปิดอัตโนมัติครั้งละ<input type="number" id="fc-count" min="1" max="100" step="1" value="1" inputmode="numeric"></label>
+<button type="button" id="fc-reset">↻ สับการ์ดเริ่มใหม่</button>
+<p class="note">การ์ดแต่ละใบสับแบบสุ่มก่อนเล่น · เปิดแล้วไม่ซ้ำ จนหมดกอง</p>
+</div>
+<div class="fc-stage" id="fc-stage">
+<div class="fc-top"><span>🃏 ทั้งหมด <strong id="fc-total">40</strong></span><span>✨ เปิดแล้ว <strong id="fc-drawn">0</strong></span><span>เหลือ <strong id="fc-left">40</strong></span></div>
+<div class="fc-result" id="fc-result-box" aria-live="polite"><small id="fc-result-label">การ์ดที่จะเปิด...</small><strong id="fc-result">?</strong></div>
+<div class="fc-grid" id="fc-grid" aria-label="กองการ์ดคว่ำ"></div>
+<div class="fc-actions"><button class="primary fc-auto" type="button" id="fc-auto">✨ สุ่มเปิดเอง</button><button type="button" class="fc-full" id="fc-full">⛶ เต็มจอ</button><button type="button" class="game-sound" id="fc-sound" aria-pressed="true" aria-label="เสียงเกมเปิดการ์ด">🔊 เปิดเสียง</button></div>
+<p class="fc-status" id="fc-status" role="status">เลือกจิ้มการ์ดได้เลย!</p>
+</div>
+</div>
+<div class="fc-history"><div class="fc-history-head"><h3>🎉 การ์ดที่เปิดแล้ว</h3><button type="button" id="fc-copy" disabled>คัดลอกผล</button></div><ol id="fc-history"></ol><p id="fc-empty" class="note">ยังไม่ได้เปิดการ์ด</p></div>
 </section>
 </main>
 <footer><span>ข้อความ รูป และเอกสารประมวลผลในอุปกรณ์</span><span>กล่องเครื่องมือ</span></footer>
@@ -2651,7 +2726,7 @@ var qrcode = function() {
 </script>
 <script>"use strict";
 const $=id=>document.getElementById(id);
-const tabs=['qr','resize','timer','pdf','a4-two','poster','random','wheel'];
+const tabs=['qr','resize','timer','pdf','a4-two','poster','random','wheel','flip'];
 function route(){
  const name=tabs.includes(location.hash.slice(1))?location.hash.slice(1):'qr';
  tabs.forEach(tab=>{ $('panel-'+tab).hidden=tab!==name; const a=document.querySelector('[data-tab="'+tab+'"]'); if(tab===name)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
@@ -2800,8 +2875,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&board.classList.con
 <script src="pdf-tools.js"></script>
 <script src="a4-two.js"></script>
 <script src="poster.js"></script>
-<script src="game-sounds.js?v=12"></script>
+<script src="game-sounds.js?v=13"></script>
 <script src="random.js?v=12"></script>
 <script src="wheel.js?v=12"></script>
+<script src="flip.js?v=13"></script>
 <script src="install.js"></script>
 </body></html>

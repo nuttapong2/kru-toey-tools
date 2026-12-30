@@ -5,7 +5,7 @@ const Audio=window.AudioContext||window.webkitAudioContext;
 let context=null;
 const groups={};
 function pref(id){try{return localStorage.getItem(key+"-"+id)!=="off"}catch(_){return true}}
-for(const id of ["rand","wh"]){
+for(const id of ["rand","wh","fc"]){
  const button=document.getElementById(id+"-sound");if(!button)continue;
  const g=groups[id]={id,button,enabled:pref(id),gain:null,voices:new Set(),revision:0};
  const render=()=>{
@@ -76,6 +76,9 @@ function start(id,durationMs){
     tone(g,f,f*.67,.067,.115,"triangle",t);
     tone(g,1300,730,.027,.034,"sine",t+.006);
    }
+  }else if(id==="fc"){
+   tone(g,260,620,.16,.13,"triangle",.015);
+   tone(g,760,380,.12,.065,"sine",Math.max(.04,end*.45));
   }else{
    // Wheel ratchet: quick ticks slow down toward the landing.
    for(let t=.025,i=0;t<end-.055;i++){
@@ -89,7 +92,7 @@ function start(id,durationMs){
 function finish(id,all){
  const g=groups[id];if(!g)return;
  cancel(g);
- if(!g.enabled||!context||location.hash!==(id==="rand"?"#random":"#wheel"))return;
+ if(!g.enabled||!context||location.hash!==(id==="rand"?"#random":id==="wh"?"#wheel":"#flip"))return;
  // A bright ascending pop and fading sparkle, not a music track.
  play(g,()=>{
   tone(g,420,930,.20,.19,"sine",0);
@@ -99,7 +102,7 @@ function finish(id,all){
  });
 }
 window.addEventListener("hashchange",()=>{
- const active=location.hash==="#random"?"rand":location.hash==="#wheel"?"wh":null;
+ const active=location.hash==="#random"?"rand":location.hash==="#wheel"?"wh":location.hash==="#flip"?"fc":null;
  for(const id of Object.keys(groups))if(id!==active)cancel(groups[id]);
 });
 window.ToolboxGameAudio={start,finish};
