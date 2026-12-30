@@ -38,15 +38,15 @@ function showResult(values,label){
 function face(i,tile){
  const v=state.deck[i],full=Array.from(v),short=full.length>22?full.slice(0,21).join("")+"…":v;
  tile.result.textContent=short;tile.result.title=v;
- tile.button.setAttribute("aria-label","การ์ด "+(i+1)+" เปิดแล้ว: "+v);tile.button.classList.add("flipped");
+ tile.button.setAttribute("aria-label","กล่อง "+(i+1)+" เปิดแล้ว: "+v);tile.button.classList.add("flipped");
 }
 function makeTiles(){
  const grid=$("grid");grid.replaceChildren();tiles=[];const used=opened();
  for(let i=0;i<state.deck.length;i++){
-  const button=el("button","fc-tile");button.type="button";button.setAttribute("aria-label","เปิดการ์ดใบที่ "+(i+1));
+  const button=el("button","fc-tile");button.type="button";button.setAttribute("aria-label","เปิดกล่องหมายเลข "+(i+1));
   const inner=el("span","fc-inner"),cover=el("span","fc-face fc-cover"),reveal=el("span","fc-face fc-reveal");
   cover.setAttribute("aria-hidden","true");reveal.setAttribute("aria-hidden","true");
-  cover.append(el("b","","★"),el("small","","ใบที่ "+(i+1)));
+  const lid=el("span","fc-gift-lid"),bow=el("span","fc-bow");bow.append(el("span","fc-bow-knot"));lid.append(bow);cover.append(el("span","fc-shadow"),el("span","fc-gift-body"),lid);
   const name=el("b","","");reveal.append(name,el("small","","เปิดแล้ว ✓"));inner.append(cover,reveal);button.append(inner);grid.append(button);
   const tile={button,result:name};tiles.push(tile);if(used.has(i))face(i,tile);
   button.addEventListener("click",()=>flip([i]));
@@ -58,49 +58,49 @@ function update(){
  for(let i=0;i<tiles.length;i++){const b=tiles[i].button;b.disabled=busy||dirty||used.has(i);b.classList.toggle("latest",latest.has(i));}
  for(const id of ["min","max","make","input","apply","count","reset"])$(id).disabled=busy;
  $("auto").disabled=busy||dirty||!validCount()||!left;
- $("auto").textContent=busy?"กำลังเปิด…":!left?"🎉 เปิดครบแล้ว":"✨ สุ่มเปิด "+(validCount()?Math.min(number("count"),left):"")+" ใบ";
+ $("auto").textContent=busy?"กำลังเปิด…":!left?"🎉 เปิดครบแล้ว":"✨ สุ่มเปิด "+(validCount()?Math.min(number("count"),left):"")+" กล่อง";
  $("copy").disabled=!state.rounds.length;
  $("empty").hidden=state.rounds.length>0;
  const history=$("history");history.replaceChildren();
  for(const rr of state.rounds){const li=el("li","",rr.map(i=>state.deck[i]).join(" · "));history.append(li)}
 }
-function refresh(message="เลือกจิ้มการ์ดได้เลย!"){
+function refresh(message="เลือกจิ้มกล่องได้เลย!"){
  dirty=false;$("input").value=state.entries.join("\n");$("count").value=state.count;note();makeTiles();update();say(message);
 }
 function apply(a,range){
  if(busy)return;
  const same=a.join("\n")===state.entries.join("\n");
- if(!same&&state.rounds.length&&!window.confirm("ใช้รายการใหม่และล้างประวัติเปิดการ์ดเดิมหรือไม่?"))return;
- if(!same){state.entries=a;state.deck=shuffled(a);state.rounds=[];latest=new Set();showResult([],"การ์ดที่จะเปิด...")}
+ if(!same&&state.rounds.length&&!window.confirm("ใช้รายการใหม่และล้างประวัติเปิดกล่องเดิมหรือไม่?"))return;
+ if(!same){state.entries=a;state.deck=shuffled(a);state.rounds=[];latest=new Set();showResult([],"กล่องที่จะเปิด...")}
  if(range){state.min=range[0];state.max=range[1]}
- save();refresh(same?"เลือกจิ้มการ์ดได้เลย!":"สับการ์ดใหม่แล้ว เลือกใบที่ชอบได้เลย");
+ save();refresh(same?"เลือกจิ้มกล่องได้เลย!":"สับกล่องใหม่แล้ว เลือกกล่องที่ชอบได้เลย");
 }
 $("min").value=state.min;$("max").value=state.max;$("count").value=state.count;
 $("make").addEventListener("click",()=>{
  const a=number("min"),b=number("max");
- if(!Number.isInteger(a)||!Number.isInteger(b)||Math.abs(a)>999999||Math.abs(b)>999999||b<a||b-a+1>LIMIT){say("กรอกช่วงเลขจำนวนเต็มไม่เกิน 100 ใบ");return}
+ if(!Number.isInteger(a)||!Number.isInteger(b)||Math.abs(a)>999999||Math.abs(b)>999999||b<a||b-a+1>LIMIT){say("กรอกช่วงเลขจำนวนเต็มไม่เกิน 100 กล่อง");return}
  apply(Array.from({length:b-a+1},(_,i)=>String(a+i)),[a,b]);
 });
-$("input").addEventListener("input",()=>{dirty=$("input").value.trim()!==state.entries.join("\n");note();update();say(dirty?"กดใช้รายการนี้เพื่อยืนยันตัวเลือกก่อนเปิด":"เลือกจิ้มการ์ดได้เลย!")});
+$("input").addEventListener("input",()=>{dirty=$("input").value.trim()!==state.entries.join("\n");note();update();say(dirty?"กดใช้รายการนี้เพื่อยืนยันตัวเลือกก่อนเปิด":"เลือกจิ้มกล่องได้เลย!")});
 $("apply").addEventListener("click",()=>{try{apply(parse().entries)}catch(e){say(e.message)}});
-$("count").addEventListener("input",()=>{if(validCount()){state.count=number("count");save()}update();if(!validCount())say("จำนวนเปิดอัตโนมัติต้องเป็น 1–100 ใบ");else if(!dirty)say("เลือกจิ้มการ์ดหรือสุ่มเปิดอัตโนมัติได้เลย")});
+$("count").addEventListener("input",()=>{if(validCount()){state.count=number("count");save()}update();if(!validCount())say("จำนวนเปิดอัตโนมัติต้องเป็น 1–100 กล่อง");else if(!dirty)say("เลือกจิ้มกล่องหรือสุ่มเปิดอัตโนมัติได้เลย")});
 $("reset").addEventListener("click",()=>{
  if(busy)return;
- if(state.rounds.length&&!window.confirm("สับการ์ดใหม่และล้างผลเดิมหรือไม่?"))return;
- state.deck=shuffled(state.entries);state.rounds=[];latest=new Set();showResult([],"การ์ดที่จะเปิด...");save();refresh("สับการ์ดแล้ว ลองเลือกใบที่ชอบ!");
+ if(state.rounds.length&&!window.confirm("สับกล่องใหม่และล้างผลเดิมหรือไม่?"))return;
+ state.deck=shuffled(state.entries);state.rounds=[];latest=new Set();showResult([],"กล่องที่จะเปิด...");save();refresh("สับกล่องแล้ว ลองเลือกกล่องที่ชอบ!");
 });
 function flip(indices){
  if(busy||dirty||!indices.length)return;
  const used=opened(),rr=[...new Set(indices)].filter(i=>Number.isInteger(i)&&i>=0&&i<state.deck.length&&!used.has(i));if(!rr.length)return;
  busy=true;latest=new Set(rr);state.rounds.push(rr);save();
- showResult([],"กำลังลุ้น...");$("result").textContent="…";say("กำลังเปิด "+rr.length+" ใบ");update();
+ showResult([],"กำลังลุ้น...");$("result").textContent="…";say("กำลังเปิด "+rr.length+" กล่อง");update();
  const duration=typeof matchMedia==="function"&&matchMedia("(prefers-reduced-motion: reduce)").matches?0:520;
  window.ToolboxGameAudio?.start("fc",duration);
  for(const i of rr)face(i,tiles[i]);
  setTimeout(()=>{
   busy=false;const values=rr.map(i=>state.deck[i]);showResult(values,"🎉 รอบที่ "+state.rounds.length+" เปิดได้");
   $("result-box").classList.add("win");update();const left=remain().length;
-  say(left?"เปิดแล้ว "+rr.length+" ใบ · เหลือ "+left+" ใบ":"🎉 เปิดครบทุกใบแล้ว ไม่มีซ้ำ! กดสับการ์ดเริ่มใหม่");
+  say(left?"เปิดแล้ว "+rr.length+" กล่อง · เหลือ "+left+" กล่อง":"🎉 เปิดครบทุกกล่องแล้ว ไม่มีซ้ำ! กดสับกล่องเริ่มใหม่");
   window.ToolboxGameAudio?.finish("fc",!left);
  },duration);
 }
@@ -112,7 +112,7 @@ $("auto").addEventListener("click",()=>{
 $("copy").addEventListener("click",async()=>{
  const data=state.rounds.map((r,i)=>"รอบ "+(i+1)+": "+r.map(j=>state.deck[j]).join(", ")).join("\n");
  try{await navigator.clipboard.writeText(data);say("คัดลอกผลทั้งหมดแล้ว ✓")}
- catch(_){const a=document.createElement("a"),url=URL.createObjectURL(new Blob([data],{type:"text/plain;charset=utf-8"}));a.href=url;a.download="ผลเปิดการ์ด.txt";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+ catch(_){const a=document.createElement("a"),url=URL.createObjectURL(new Blob([data],{type:"text/plain;charset=utf-8"}));a.href=url;a.download="ผลเปิดกล่องของขวัญ.txt";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 });
 const stage=$("stage"),full=$("full");
 function fullText(){full.textContent=document.fullscreenElement===stage||stage.classList.contains("fc-expanded")?"⛶ ออกจากเต็มจอ":"⛶ เต็มจอ"}
@@ -123,6 +123,6 @@ full.addEventListener("click",async()=>{if(document.fullscreenElement===stage){a
 });
 document.addEventListener("fullscreenchange",fullText);document.addEventListener("keydown",e=>{if(e.key==="Escape"){stage.classList.remove("fc-expanded");fullText()}});
 if(state.rounds.length){const last=state.rounds[state.rounds.length-1];latest=new Set(last);showResult(last.map(i=>state.deck[i]),"🎉 รอบที่ "+state.rounds.length+" เปิดได้")}
-refresh(remain().length?"เลือกจิ้มการ์ดได้เลย!":"เปิดครบทุกใบแล้ว กดสับการ์ดเริ่มใหม่");
+refresh(remain().length?"เลือกจิ้มกล่องได้เลย!":"เปิดครบทุกกล่องแล้ว กดสับกล่องเริ่มใหม่");
 save();
 })();
